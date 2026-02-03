@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>fluxzzr | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: linear-gradient(180deg, #eaf6ff, #ffffff);
+      --text: #1a1a1a;
+      --primary: #2a7fff;
+      --card-bg: rgba(255, 255, 255, 0.6);
+      --border: rgba(42, 127, 255, 0.2);
+    }
+
+    body.dark {
+      --bg: linear-gradient(
+        180deg,
+        #020617,
+        #020617 20%,
+        #020b2a 50%,
+        #020617 100%
+      );
+      --text: #e5edff;
+      --primary: #3b82f6;
+      --card-bg: rgba(2, 12, 45, 0.65);
+      --border: rgba(59, 130, 246, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 80px 20px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: var(--primary);
+      transition: all 0.4s;
+    }
+
+    /* Gradient name in dark mode */
+    body.dark h1 {
+      background: linear-gradient(90deg, #3b82f6, #60a5fa, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      margin-top: 80px;
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+      color: var(--primary);
+    }
+
+    .hero p {
+      margin-top: 10px;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 25px;
+      margin-top: 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    body.dark .card {
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+    }
+
+    body.dark .card:hover {
+      box-shadow: 0 25px 80px rgba(59, 130, 246, 0.15);
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+
+    /* Dark Mode Button */
+    .toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    /* Scroll animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.6s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toggle" id="themeToggle" onclick="toggleDark()">🌙</div>
+
+  <div class="container">
+
+    <!-- HERO -->
+    <section class="hero reveal">
+      <h1>fluxzzr</h1>
+      <p>Developer • God PvP • CPvP • SwordPvP</p>
+    </section>
+
+    <!-- PROJECT -->
+    <section class="reveal">
+      <h2>Project</h2>
+      <div class="card">
+        <strong>Making a Big Minecraft Community</strong>
+        <p>
+          Building a professional, fun, and long-lasting Minecraft community
+          through structured management, engaging events, and creative media.
+        </p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="reveal">
+      <h2>Skills</h2>
+
+      <div class="card">
+        <strong>Staff Management</strong>
+        <ul>
+          <li>Professional staff structure & training</li>
+          <li>Staff lessons, events, giveaways</li>
+          <li>Maintaining high standards</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <strong>Community & Event Management</strong>
+        <ul>
+          <li>Weekly in-game events</li>
+          <li>PvP, Parkour, Kill the Staff, Battle Royale</li>
+          <li>Interactive Discord activities</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <strong>Media Management</strong>
+        <ul>
+          <li>Managing content creators & channels</li>
+          <li>View growth strategies</li>
+          <li>Media rewards & events</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="reveal">
+      <h2>Contact</h2>
+      <div class="card">
+        Discord: <strong>fluxzrr</strong>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    © 2026 fluxzzr
+  </footer>
+
+  <script>
+    const toggle = document.getElementById("themeToggle");
+
+    function toggleDark() {
+      document.body.classList.toggle("dark");
+      toggle.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+    }
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll(".reveal");
+    window.addEventListener("scroll", () => {
+      reveals.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) {
+          el.classList.add("active");
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
